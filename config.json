@@ -1,0 +1,13 @@
+{
+  "serverId": "mkrp-br9lo-8424",
+  "voiceRadius": 20.0,
+  "heartbeatStaleMs": 8000,
+  "sessionTtlSeconds": 3600,
+  "loginWindowMs": 900000,
+  "maxLoginAttempts": 5,
+  "trustProxy": true,
+  "requireHttps": true,
+  "stunUrls": "stun:stun.l.google.com:19302",
+  "turnUrls": "",
+  "turnTtlSeconds": 3600
+}
