@@ -31,6 +31,7 @@ let lastHeartbeatAt = 0;
 let lastHeartbeatError = 'waiting for first heartbeat';
 let lastSequence = -1;
 let lastInstanceId = '';
+let lastHeartbeatLogAt = 0;
 
 function log(message) { process.stdout.write(`[MKRP Voice] ${message}\n`); }
 function safeEqual(a, b) {
@@ -113,6 +114,11 @@ async function acceptHeartbeat(req, res) {
   lastHeartbeatError = '';
   lastSequence = sequence;
   lastInstanceId = body.instanceId;
+  const now = Date.now();
+  if (!lastHeartbeatLogAt || now - lastHeartbeatLogAt >= 30000) {
+    log(`Heartbeat ACCEPTED: server=${SERVER_ID}, sequence=${sequence}, players=${next.size}, instance=${body.instanceId}`);
+    lastHeartbeatLogAt = now;
+  }
   return json(res, 200, { ok: true, accepted: next.size, serverId: SERVER_ID });
 }
 
